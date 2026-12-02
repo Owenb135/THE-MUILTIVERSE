@@ -2,6 +2,7 @@
 [![logo](https://img.shields.io/badge/DOWNLOAD%20-brightgreen?style=for-the-badge)](https://github.com/Owenb135/THE-MULTIVERSE/releases)
 [![How to run](https://img.shields.io/badge/How%20to%20run-brightgreen?style=for-the-badge)](#how-to-run)
 [![Add your game](https://img.shields.io/badge/Add%20your%20game!-brightgreen?style=for-the-badge)](#add-your-game)
+[![Gallary](https://img.shields.io/badge/Gallary-brightgreen?style=for-the-badge)](#gallery)
 
 # 🌌 THE MULTIVERSE (C++ Project)
 
@@ -170,3 +171,32 @@ The program is text-based (no GUI).
 This project is licensed under Apache 2.0.
 
 TetrisX is a project licensed under MIT.
+
+
+
+## Gallery
+
+### Main Menu
+<img src="Screenshot%20%2812%29.png" alt="Main Menu" width="600">
+
+This is the gateway to the whole Multiverse. One menu, eleven different worlds, and you decide where the adventure begins.
+
+### Snake
+<img src="snake.png" alt="Snake" width="600">
+
+A tiny green snake chasing a red apple. The walls are close, the tail keeps growing, and one wrong turn ends the run.
+
+### TetrisX
+<img src="Screenshot%20%2815%29.png" alt="TetrisX" width="600">
+
+Colourful blocks drop from the top while the next piece waits in the corner. Every cleared line feels like a small victory.
+
+### Guessing Game
+<img src="Screenshot%20%2817%29.png" alt="Guessing Game" width="600">
+
+Pick a difficulty, from a gentle 1 to 50 up to a tough 4-digit code, and try to read the computer's mind.
+
+### RPG Battle
+<img src="Screenshot%20%2819%29.png" alt="RPG Battle" width="600">
+
+A wild Goblin appears in Wave 1. Attack, defend, drink a potion or run away, and every choice can change the fight.
