@@ -2,6 +2,7 @@
 [![logo](https://img.shields.io/badge/DOWNLOAD%20-brightgreen?style=for-the-badge)](https://github.com/Owenb135/THE-MULTIVERSE/releases)
 [![How to run](https://img.shields.io/badge/How%20to%20run-brightgreen?style=for-the-badge)](#how-to-run)
 [![Add your game](https://img.shields.io/badge/Add%20your%20game!-brightgreen?style=for-the-badge)](#add-your-game)
+[![Gallary](https://img.shields.io/badge/Gallary-brightgreen?style=for-the-badge)](#gallery)
 
 # 🌌 THE MULTIVERSE (C++ Project)
 
@@ -181,7 +182,7 @@ TetrisX is a project licensed under MIT.
 This is the gateway to the whole Multiverse. One menu, eleven different worlds, and you decide where the adventure begins.
 
 ### Snake
-<img src="Screenshot%20%2813%29.png" alt="Snake" width="600">
+<img src="snake.png" alt="Snake" width="600">
 
 A tiny green snake chasing a red apple. The walls are close, the tail keeps growing, and one wrong turn ends the run.
 
