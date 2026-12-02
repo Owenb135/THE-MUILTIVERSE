@@ -165,15 +165,6 @@ The program is text-based (no GUI).
 
 ## Legal
 
-
-## Gallery
-
-### Main Menu
-![Main Menu](Screenshot%20(6).png)
-
-### Guessing Game
-![Guessing Game](Screenshot%20(10).png)
-
 (c) 2026 Owenb135
 
 This project is licensed under Apache 2.0.
