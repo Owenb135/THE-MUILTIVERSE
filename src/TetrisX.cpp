@@ -208,88 +208,97 @@ void TetrisX::processInput()
 }
 
 /**
- * @brief Updates the game board (the game logic)
+ * @brief Updates the game board (the game logic). Advances the line-completion routine, spawns a new block or handles the falling block.
  */
 void TetrisX::updateGame()
 {
-	// if applicable: traverse the completion routine's FSM
 	if (complFSM != State::IDLE)
+		advanceCompletion();
+
+	if (complFSM == State::IDLE)
 	{
-		if (complFSM == State::BOOM_1)												// ignores complFrame, but resets it for the subsequent stages
-		{
-			completion_1(bottomRow);
-			complFrame = 0;
-		}
+		if (newBlock)
+			spawnNextBlock();
+		else
+			handleFalling();
+	}
+}
 
-		else if (complFSM == State::BOOM_2 && complFrame == 22)
-		{
-			completion_2();
-			complFrame = 0;
-			actionPerformed = true;
-		}
+/**
+ * @brief Traverses the completion routine's FSM (BOOM_1 -> BOOM_2 -> DROP -> IDLE).
+ */
+void TetrisX::advanceCompletion()
+{
+	if (complFSM == State::BOOM_1)
+	{
+		completion_1(bottomRow);
+		complFrame = 0;
+	}
+	else if (complFSM == State::BOOM_2 && complFrame == 22)
+	{
+		completion_2();
+		complFrame = 0;
+		actionPerformed = true;
+	}
+	else if (complFSM == State::DROP && complFrame == 15)
+	{
+		completion_3();
+		complFSM = State::IDLE;
+		actionPerformed = true;
+		newBlock = true;
+	}
+}
 
-		else if (complFSM == State::DROP && complFrame == 15)
+/**
+ * @brief Spawns the next block from the bag, points to the following block and sets `isBlocked` if the spawn area is already occupied.
+ */
+void TetrisX::spawnNextBlock()
+{
+	currID = nextID;
+
+	if (nIDX == 6)
+		shuffleBag();
+	else
+		++nIDX;
+
+	nextID = bag[nIDX];
+
+	currBlock = Configs::BLOCKS[currID - 1];
+
+	isBlocked = false;
+	for (B_Cell& b : currBlock)
+	{
+		isBlocked |= board[b.idx].solid;
+		board[b.idx] = { b.idx, currID };
+	}
+
+	autoDown = 0;
+	actionPerformed = true;
+	newBlock = false;
+}
+
+/**
+ * @brief Handles the falling `currBlock`: DOWN key decoupling and dropping by one row (continuous DOWN or autoDown reached).
+ */
+void TetrisX::handleFalling()
+{
+	if (hitGround || (PREV_DOWN && !CURR_DOWN))
+	{
+		PREV_DOWN = CURR_DOWN;
+		if (hitGround)
 		{
-			completion_3();
-			complFSM = State::IDLE;
-			actionPerformed = true;
-			newBlock = true;														// completion routine finished, newBlock phase begins
+			hitGround = false;
+			autoDown = 0;
 		}
 	}
 
-	if (complFSM == State::IDLE)													// also enabling entrance right after an acomplished completion routine
+	if (CURR_DOWN && !PREV_DOWN || autoDown == Configs::SPEEDS[level])
 	{
-		// if applicable: spawn a new block and point to the next nextBlock
-		if (newBlock)
-		{
-			currID = nextID;
+		move(Movement::DOWN);
+		trySolidize();
 
-			if (nIDX == 6)
-				shuffleBag();
-			else
-				++nIDX;
-
-			nextID = bag[nIDX];
-
-			currBlock = Configs::BLOCKS[currID - 1];
-
-			isBlocked = false;														// isBlocked will be set in the loop accordingly
-			for (B_Cell& b : currBlock)
-			{
-				isBlocked |= board[b.idx].solid;									// is the specific spawn area of the currBlock already blocked?
-				board[b.idx] = { b.idx, currID };
-			}																		// if so ==> isBlocked = true
-
+		if (autoDown == Configs::SPEEDS[level])
 			autoDown = 0;
-			actionPerformed = true;
-			newBlock = false;
-		}
-
-		else
-		{
-			// current block has hit a solid part or the DOWN key was just released.
-			// Allows continuous holding the DOWN key without waiting for the autoDown counter to expire;
-			// upon hitting the ground, releasing the DOWN key becomes mandatory (decoupling the DOWN key).
-			if (hitGround || (PREV_DOWN && !CURR_DOWN))
-			{
-				PREV_DOWN = CURR_DOWN;
-				if (hitGround)
-				{
-					hitGround = false;
-					autoDown = 0;
-				}
-			}
-
-			// drop currBlock by one row (on continuous DOWN | AUTO DOWN reached)
-			if (CURR_DOWN && !PREV_DOWN || autoDown == Configs::SPEEDS[level])
-			{
-				move(Movement::DOWN);
-				trySolidize();
-
-				if (autoDown == Configs::SPEEDS[level])
-					autoDown = 0;
-			}
-		}
 	}
 }
 

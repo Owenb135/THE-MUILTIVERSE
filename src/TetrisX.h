@@ -251,6 +251,9 @@ private:
 
 	void processInput();
 	void updateGame();
+	void advanceCompletion();
+	void spawnNextBlock();
+	void handleFalling();
 	void drawBoard();
 
 	void setMoveInfo(Movement dir);
