@@ -13,6 +13,7 @@ find_package(SFML 2 COMPONENTS audio QUIET)
 # Define source files
 set(SOURCES
 	src/TetrisX.cpp
+	src/TetrisX_completion.cpp
     src/multiverse_main.cpp
     src/core.cpp
     src/audio.cpp
